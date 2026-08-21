@@ -1,0 +1,245 @@
+{
+  "generated": "2026-08-21T01:25:43+00:00",
+  "corpus": {
+    "roots": [
+      "C:\\Windows\\System32",
+      "C:\\Program Files"
+    ],
+    "files_seen": 11284,
+    "files_parsed": 11267,
+    "files_failed": 17
+  },
+  "signals": {
+    "unsigned": {
+      "fires": 4865,
+      "total": 11267,
+      "rate": 0.431792,
+      "bits": 1.212
+    },
+    "no_rich_header": {
+      "fires": 2046,
+      "total": 11267,
+      "rate": 0.181592,
+      "bits": 2.461
+    },
+    "no_debug_directory": {
+      "fires": 332,
+      "total": 11267,
+      "rate": 0.029467,
+      "bits": 5.083
+    },
+    "timestamp_implausible": {
+      "fires": 5428,
+      "total": 11267,
+      "rate": 0.481761,
+      "bits": 1.054
+    },
+    "pdb_path_present": {
+      "fires": 2495,
+      "total": 11267,
+      "rate": 0.221443,
+      "bits": 2.175
+    },
+    "high_entropy_entry_section": {
+      "fires": 34,
+      "total": 11267,
+      "rate": 0.003018,
+      "bits": 8.351
+    },
+    "high_entropy_any_section": {
+      "fires": 253,
+      "total": 11267,
+      "rate": 0.022455,
+      "bits": 5.474
+    },
+    "tiny_import_table": {
+      "fires": 2130,
+      "total": 11267,
+      "rate": 0.189048,
+      "bits": 2.403
+    },
+    "no_imports": {
+      "fires": 1282,
+      "total": 11267,
+      "rate": 0.113784,
+      "bits": 3.135
+    },
+    "nonstandard_section_name": {
+      "fires": 3062,
+      "total": 11267,
+      "rate": 0.271767,
+      "bits": 1.879
+    },
+    "virtual_size_inflation": {
+      "fires": 931,
+      "total": 11267,
+      "rate": 0.082631,
+      "bits": 3.597
+    },
+    "wx_section": {
+      "fires": 79,
+      "total": 11267,
+      "rate": 0.007012,
+      "bits": 7.147
+    },
+    "entry_point_outside_code": {
+      "fires": 1269,
+      "total": 11267,
+      "rate": 0.11263,
+      "bits": 3.15
+    },
+    "entry_point_in_last_section": {
+      "fires": 0,
+      "total": 11267,
+      "rate": 0.0,
+      "bits": 14.46
+    },
+    "entry_point_in_writable_section": {
+      "fires": 33,
+      "total": 11267,
+      "rate": 0.002929,
+      "bits": 8.394
+    },
+    "large_overlay": {
+      "fires": 44,
+      "total": 11267,
+      "rate": 0.003905,
+      "bits": 7.984
+    },
+    "high_entropy_overlay": {
+      "fires": 16,
+      "total": 11267,
+      "rate": 0.00142,
+      "bits": 9.416
+    },
+    "tls_callbacks": {
+      "fires": 3862,
+      "total": 11267,
+      "rate": 0.342771,
+      "bits": 1.545
+    },
+    "aslr_disabled": {
+      "fires": 584,
+      "total": 11267,
+      "rate": 0.051833,
+      "bits": 4.269
+    },
+    "dep_disabled": {
+      "fires": 694,
+      "total": 11267,
+      "rate": 0.061596,
+      "bits": 4.02
+    },
+    "no_control_flow_guard": {
+      "fires": 4152,
+      "total": 11267,
+      "rate": 0.36851,
+      "bits": 1.44
+    },
+    "checksum_zero": {
+      "fires": 72,
+      "total": 11267,
+      "rate": 0.00639,
+      "bits": 7.28
+    },
+    "high_ordinal_imports": {
+      "fires": 53,
+      "total": 11267,
+      "rate": 0.004704,
+      "bits": 7.718
+    },
+    "api_injection": {
+      "fires": 1911,
+      "total": 11267,
+      "rate": 0.16961,
+      "bits": 2.559
+    },
+    "api_dynamic_resolution": {
+      "fires": 6366,
+      "total": 11267,
+      "rate": 0.565013,
+      "bits": 0.824
+    },
+    "api_anti_analysis": {
+      "fires": 7335,
+      "total": 11267,
+      "rate": 0.651016,
+      "bits": 0.619
+    },
+    "api_crypto": {
+      "fires": 947,
+      "total": 11267,
+      "rate": 0.084051,
+      "bits": 3.572
+    },
+    "api_network": {
+      "fires": 466,
+      "total": 11267,
+      "rate": 0.04136,
+      "bits": 4.594
+    },
+    "api_persistence": {
+      "fires": 3096,
+      "total": 11267,
+      "rate": 0.274785,
+      "bits": 1.864
+    },
+    "api_privilege": {
+      "fires": 2066,
+      "total": 11267,
+      "rate": 0.183367,
+      "bits": 2.447
+    },
+    "api_discovery": {
+      "fires": 2431,
+      "total": 11267,
+      "rate": 0.215763,
+      "bits": 2.212
+    },
+    "api_capture": {
+      "fires": 719,
+      "total": 11267,
+      "rate": 0.063815,
+      "bits": 3.969
+    },
+    "url_string": {
+      "fires": 7260,
+      "total": 11267,
+      "rate": 0.64436,
+      "bits": 0.634
+    },
+    "ip_literal_string": {
+      "fires": 3603,
+      "total": 11267,
+      "rate": 0.319783,
+      "bits": 1.645
+    },
+    "run_key_string": {
+      "fires": 94,
+      "total": 11267,
+      "rate": 0.008343,
+      "bits": 6.898
+    },
+    "powershell_string": {
+      "fires": 222,
+      "total": 11267,
+      "rate": 0.019704,
+      "bits": 5.662
+    },
+    "long_base64_blob": {
+      "fires": 1895,
+      "total": 11267,
+      "rate": 0.16819,
+      "bits": 2.572
+    }
+  },
+  "score_percentiles": {
+    "50": 10.389,
+    "75": 13.695,
+    "90": 18.497,
+    "95": 22.052,
+    "99": 30.498,
+    "99.9": 49.335,
+    "100": 58.475
+  }
+}

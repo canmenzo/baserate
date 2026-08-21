@@ -1,0 +1,46 @@
+[project]
+name = "baserate"
+version = "0.1.0"
+description = "Static PE triage where every signal carries its measured false-positive rate on clean software."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Can Ozmen" }]
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pefile>=2024.8.26",  # test-only oracle: the parser is differentially checked against it
+    "ruff>=0.16",
+    "mypy>=2.0",
+]
+
+[project.scripts]
+baserate = "baserate.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baserate"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests", "tools"]
+
+[[tool.mypy.overrides]]
+module = "pefile"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

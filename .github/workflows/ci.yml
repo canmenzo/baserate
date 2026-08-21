@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests tools
+      - run: ruff format --check src tests tools
+      - run: mypy
+      - name: README numbers match the committed baseline
+        run: python tools/render_readme.py --check
+
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      # The Windows-only suites skip here; this job proves the pure logic.
+      - run: pytest -q
+
+  test-windows:
+    # The load-bearing job: the parser is checked against pefile, and the
+    # signals against mutated binaries, using a System32 build that is not the
+    # author's machine.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: calibration smoke test
+        run: baserate calibrate --limit 300 --out ${{ runner.temp }}/baseline.json
+      - name: scan a known binary against the committed baseline
+        run: baserate scan C:\Windows\System32\notepad.exe
