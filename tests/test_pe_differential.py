@@ -34,6 +34,8 @@ pytestmark = pytest.mark.skipif(
 
 
 def _sample() -> list[str]:
+    if not os.path.isdir(SYSTEM32):  # collection must not explode off Windows
+        return []
     names = sorted(n for n in os.listdir(SYSTEM32) if n.lower().endswith((".dll", ".exe", ".sys")))
     paths = [os.path.join(SYSTEM32, n) for n in names]
     paths = [p for p in paths if os.path.isfile(p) and os.path.getsize(p) < 32 << 20]

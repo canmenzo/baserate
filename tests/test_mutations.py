@@ -33,6 +33,8 @@ CANDIDATE_LIMIT = 120
 def _candidates() -> list[bytes]:
     """A handful of well-formed signed System32 DLLs to mutate."""
     out: list[bytes] = []
+    if not os.path.isdir(SYSTEM32):  # collection must not explode off Windows
+        return out
     for name in sorted(os.listdir(SYSTEM32))[:CANDIDATE_LIMIT]:
         if not name.lower().endswith(".dll"):
             continue

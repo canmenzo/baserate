@@ -11,7 +11,6 @@ tests/test_readme_sync.py fails the build when the file drifts.
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
@@ -97,14 +96,14 @@ BLOCKS = {
 
 
 def render(text: str, b: Baseline) -> str:
+    # Plain slicing rather than re.sub: the rendered blocks contain Windows
+    # paths, and re would read "C:\Windows" in the replacement as an escape.
     for name, fn in BLOCKS.items():
         start, end = BLOCK.format(name=name), END.format(name=name)
-        pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
-        if not pattern.search(text):
+        i, j = text.find(start), text.find(end)
+        if i == -1 or j == -1 or j < i:
             raise SystemExit(f"README.md is missing the {name} block markers")
-        # A lambda, not a template string: corpus roots contain backslashes and
-        # re would read "C:\Windows" as an escape sequence.
-        text = pattern.sub(lambda _m: f"{start}\n{fn(b)}\n{end}", text)
+        text = text[:i] + f"{start}\n{fn(b)}\n{end}" + text[j + len(end) :]
     return text
 
 
