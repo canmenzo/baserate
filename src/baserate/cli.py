@@ -13,6 +13,7 @@ from .baseline import DEFAULT_BASELINE, Baseline, calibrate
 from .signals import BY_ID, SIGNALS
 
 DEFAULT_ROOTS = ["C:\\Windows\\System32"]
+MAX_SCAN_SIZE = 64 << 20
 
 
 def _load_baseline(path: Path) -> Baseline | None:
@@ -33,6 +34,10 @@ def cmd_scan(args: argparse.Namespace) -> int:
     results = []
     for target in args.files:
         try:
+            if Path(target).stat().st_size > MAX_SCAN_SIZE:
+                print(f"{target}: over {MAX_SCAN_SIZE >> 20} MB, skipped", file=sys.stderr)
+                rc = 1
+                continue
             data = Path(target).read_bytes()
             p = pe.parse(data)
         except (OSError, pe.PEFormatError) as exc:

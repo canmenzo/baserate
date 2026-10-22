@@ -46,6 +46,7 @@ SCN_MEM_WRITE = 0x80000000
 MAX_SECTIONS = 96
 MAX_IMPORT_DESCRIPTORS = 4096
 MAX_THUNKS = 8192
+MAX_TOTAL_THUNKS = 65536
 
 
 class PEFormatError(ValueError):
@@ -368,6 +369,7 @@ def _parse_imports(pe: PEFile) -> None:
     thunk_size = 8 if pe.is_64bit else 4
     ordinal_flag = 0x8000000000000000 if pe.is_64bit else 0x80000000
     seen_dlls: list[str] = []
+    thunks_left = MAX_TOTAL_THUNKS
 
     for i in range(MAX_IMPORT_DESCRIPTORS):
         off = base + i * 20
@@ -390,7 +392,11 @@ def _parse_imports(pe: PEFile) -> None:
         if thunk_off is None:
             continue
 
-        for j in range(MAX_THUNKS):
+        if thunks_left <= 0:
+            pe.parse_warnings.append(f"import thunks capped at {MAX_TOTAL_THUNKS}")
+            break
+        for j in range(min(MAX_THUNKS, thunks_left)):
+            thunks_left -= 1
             t_off = thunk_off + j * thunk_size
             if t_off + thunk_size > len(pe.data):
                 break

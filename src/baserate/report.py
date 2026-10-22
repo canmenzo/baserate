@@ -24,6 +24,11 @@ def _pct(x: float) -> str:
     return f"{x * 100:.1f}%"
 
 
+def _printable(line: str) -> str:
+    # Section names and paths come from the sample; keep its control bytes off the terminal.
+    return "".join(c if c.isprintable() else f"\\x{ord(c):02x}" for c in line)
+
+
 def summary_line(p: PEFile, f: Features, path: str) -> list[str]:
     kind = "DLL" if f.is_dll else "EXE"
     bits = "PE32+" if f.is_64bit else "PE32"
